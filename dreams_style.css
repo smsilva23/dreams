@@ -1,0 +1,390 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Night Sky */
+.night-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.star:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+    top: 15%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(3) {
+    top: 30%;
+    left: 80%;
+    animation-delay: 2s;
+}
+
+.star:nth-child(4) {
+    top: 25%;
+    left: 50%;
+    animation-delay: 0.5s;
+}
+
+.star:nth-child(5) {
+    top: 10%;
+    left: 30%;
+    animation-delay: 1.5s;
+}
+
+/* Dream Scene */
+.dream-scene {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* Bed */
+.bed {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+.bed-frame {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.pillow {
+    width: 80px;
+    height: 50px;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+    border-radius: 25px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.blanket {
+    width: 280px;
+    height: 120px;
+    background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 50%, #ffb6c1 100%);
+    border-radius: 15px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Sleeping Emoji */
+.sleeping-emoji {
+    font-size: 4rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    animation: gentle-breathe 4s ease-in-out infinite;
+}
+
+/* Dream Clouds */
+.dream-clouds {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 2rem;
+    animation: float-cloud 8s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.cloud1 {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.cloud2 {
+    left: 50%;
+    animation-delay: 2s;
+}
+
+.cloud3 {
+    right: 10%;
+    animation-delay: 4s;
+}
+
+/* Dream Bubbles */
+.dream-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+}
+
+.bubble {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: float-bubble 6s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+.bubble1 {
+    top: 60%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.bubble2 {
+    top: 40%;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+.bubble3 {
+    top: 70%;
+    right: 15%;
+    animation-delay: 4s;
+}
+
+/* Title */
+.dream-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: title-glow 3s ease-in-out infinite alternate;
+    z-index: 5;
+    position: relative;
+}
+
+.dream-subtitle {
+    font-size: 1.2rem;
+    color: #e6f3ff;
+    text-align: center;
+    opacity: 0.9;
+    z-index: 5;
+    position: relative;
+}
+
+/* Animations */
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2);
+    }
+}
+
+@keyframes gentle-breathe {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+@keyframes float-cloud {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px);
+    }
+    25% { 
+        transform: translateY(-10px) translateX(10px);
+    }
+    50% { 
+        transform: translateY(-5px) translateX(-5px);
+    }
+    75% { 
+        transform: translateY(-15px) translateX(5px);
+    }
+}
+
+@keyframes float-bubble {
+    0% { 
+        transform: translateY(0px) scale(0.8);
+        opacity: 0;
+    }
+    20% { 
+        opacity: 0.7;
+    }
+    80% { 
+        opacity: 0.7;
+    }
+    100% { 
+        transform: translateY(-100px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes title-glow {
+    0% { 
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    100% { 
+        text-shadow: 2px 2px 20px rgba(255, 215, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .bed {
+        width: 250px;
+        height: 160px;
+    }
+    
+    .blanket {
+        width: 230px;
+        height: 100px;
+    }
+    
+    .sleeping-emoji {
+        font-size: 3rem;
+    }
+    
+    .dream-title {
+        font-size: 2.5rem;
+    }
+    
+    .cloud {
+        font-size: 1.5rem;
+    }
+    
+    .bubble {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bed {
+        width: 200px;
+        height: 130px;
+    }
+    
+    .blanket {
+        width: 180px;
+        height: 80px;
+    }
+    
+    .sleeping-emoji {
+        font-size: 2.5rem;
+    }
+    
+    .dream-title {
+        font-size: 2rem;
+    }
+    
+    .dream-subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* Navigation Styles */
+.nav-links {
+    position: absolute;
+    bottom: 30px;
+    z-index: 10;
+}
+
+.cloud-link {
+    display: inline-block;
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #87CEEB;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: 2px solid rgba(135, 206, 235, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cloud-link:hover {
+    background: rgba(135, 206, 235, 0.2);
+    border-color: rgba(135, 206, 235, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(135, 206, 235, 0.3);
+    color: #B0E0E6;
+}
+
+.cloud-link:active {
+    transform: translateY(-1px);
+}
+
+/* Responsive navigation */
+@media (max-width: 768px) {
+    .cloud-link {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        bottom: 20px;
+    }
+    
+    .cloud-link {
+        font-size: 0.9rem;
+        padding: 10px 18px;
+    }
+}
